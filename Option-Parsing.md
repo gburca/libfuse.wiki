@@ -4,96 +4,36 @@ FUSE provides some ways to simplify option handling. You may parse the arguments
 
 No matter if you choose one of these methods or both, you have to initialize the structure fuse_args to store the arguments: 
 
-parameter
-in/out
-Description 
-
-int argc
-input
-Argument count 
-
-char **argv
-input
-An array of '\0' ended strings with the arguments 
-
 Initialization examples: 
     
     // Initialize an empty argument list
     struct fuse_args args = FUSE_ARGS_INIT(0, NULL);
-    
-    
-    // Initialize an argument list with the values of
-    
-
-// the command line as received by 
-    
-    main
-    
-    struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
-    
-
   
-
+    // Initialize an argument list with the values of
+    // the command line as received by main
+    struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
 
 ## fuse_opt_add_arg
 
-This function lets you to manually add arguments to the struct fuse_args list. 
-
-parameter
-in/out
-Description 
-
-fuse_args *args
-output
-The fuse_args list where the new argument will be stored 
-
-char *argv
-input
-The argument to be added to the fuse_args list 
-
-In the example below, we assume a command line syntax where the second argument is specific to some filesystem implementation. All other arguments are FUSE native arguments. 
-
-  
-
-    
-    
-     int main(int argc, char *argv[])
-     {
-          struct fuse_args args = FUSE_ARGS_INIT(0, NULL);
-          int i;
-          
-          for(i = 0; i 
+This function lets you to manually add arguments to the `struct fuse_args` list. The `fuse_args *args` parameter must point to a fuse_args list where the new argument will be stored. The `char *argv` parameter is the the argument to be added to the fuse_args list. 
 
 ## fuse_opt_parse
 
-This function parses the options (optionally with your help). 
+This function parses the options (optionally with your help). Arguments are:
 
-Parameter
-in/out
-Description 
+* `struct fuse_args *args` (input): The given fuse_args list where argc and argv can be found. 
 
-struct fuse_args *args
-input
-The given fuse_args list where argc and argv can be found. 
+* `void *private_data` (output): Private data where I can store my FS-specific information parsed from the options. 
 
-void *private_data
-output
-Private data where I can store my FS-specific information parsed from the options. 
+* `struct fuse_opt *myfs_opts` (input): The list of options acceptable by my filesystem 
 
-struct fuse_opt *myfs_opts
-input
-The list of options acceptable by my filesystem 
-
-int (*myfs_opt_proc)(void *private_data, const char *arg, int key,struct fuse_args *outargs)
-input
-The pointer to a function callback that will be called to handle each argument found in the command line by fuse_opt_parse 
+* `int (*myfs_opt_proc)(void *private_data, const char *arg, int key,struct fuse_args *outargs)` (input): The pointer to a function callback that will be called to handle each argument found in the command line by fuse_opt_parse 
 
 In the example below, we assume a command line syntax where the arguments specific to some filesystem implementation are mixed with the FUSE native arguments. 
 
 Examples: 
     
-    static int myfs_opt_proc(void *data, const char *arg, int key, struct fuse_args *outargs)
-    {
+    static int myfs_opt_proc(void *data, const char *arg, int key, struct fuse_args *outargs) {
          if (key == FUSE_OPT_KEY_NONOPT && myparameter == NULL) {
                  myparameter = strdup(arg);
                  return 0;
@@ -101,22 +41,14 @@ Examples:
          return 1;
     }
     
-    int main(int argc, char *argv[])
-    {
+    int main(int argc, char *argv[]) {
          struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
-    
          fuse_opt_parse(&args, NULL, NULL, myfs_opt_proc);
-    
          return fuse_main(args.argc, args.argv, &my_operations, NULL);
     }
     
-
-  
-
-    
     //This one adds a new argument before calling fuse_main():
-    int main(int argc, char *argv[])
-    {
+    int main(int argc, char *argv[]) {
          struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
     
          fuse_opt_parse(&args, NULL, NULL, NULL);
@@ -125,14 +57,12 @@ Examples:
          return fuse_main(args.argc, args.argv, &my_operations, NULL);
     }
     
-    
     //And a more complex example:
     struct myfs_config {
          int mynum;
          char *mystring;
          int mybool;
     };
-    
     enum {
          KEY_HELP,
          KEY_VERSION,
