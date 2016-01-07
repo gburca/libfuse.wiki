@@ -1,40 +1,25 @@
-_This page is written by CsabaHenk. At some places I will call for user input/feedback. For contact, go to my personal wiki page. (But of course, don't hesitate to improve this text without asking me.) This page also belongs to CategoryDevelopment._
+(written by Csaba Henk)
 
 The FUSE protocol follows the client/server scheme. In existing implementations, kernel plays the client role and the filesystem daemon plays the server role. (It would be possible, eg., to have userspace clients, too, which would act as proxies for the kernel, either on local or remote machines; however, the protocol as such is not portable between platforms, as it refers to things like errnos which vary from platform to platform.) 
 
 Communication goes as follows: there is a fixed set of operations. These can be grouped into two sets: operations for which messaging follows a 
 
-client --[query]--&gt; server --[answer]--&gt; client 
+    client --[query]--> server --[answer]--> client 
 
 scheme, and operations for which messaging follows a 
 
-client --[query]--&gt; server 
+    client --[query]--> server 
 
-scheme. As of writing this, almost all operations follow the former scheme; AFAIK 
-    
-    FUSE_FORGET
-
-is the only one which uses the second one. (_TODO: check if this is still valid; what's the case with the newish 
-    
-    FUSE_INTERRUPT
-
-message?_) 
+scheme. As of writing this, almost all operations follow the former scheme; AFAIK FUSE_FORGET
+is the only one which uses the second one. (_TODO: check if this is still valid; what's the case with the newish FUSE_INTERRUPT message?_) 
 
 Queries and answers have a message ID attribute. The server is expected to preserve the message ID when answering a query. (Message ID generation is up to the client. Usually the client will want to achieve that it can uniquely identify answers. In practice, this implies that message IDs should be unique among ongoing operations, but need not be globally unique.) 
 
-Each query and answer is self contained, there is no packet fragmentation like in TCP/IP. The whole FUSE session starts with a 
-    
-    FUSE_INIT
-
-operation which (among other purposes) is used for negotiating the size limits of messages (in earlier versions of the protocol these limits were constants but now they can be effectively negotiated). 
+Each query and answer is self contained, there is no packet fragmentation like in TCP/IP. The whole FUSE session starts with a FUSE_INIT operation which (among other purposes) is used for negotiating the size limits of messages (in earlier versions of the protocol these limits were constants but now they can be effectively negotiated). 
 
 Each query starts with a [fuse_in_header](http://opengrok.creo.hu/fuselib/xref/kernel/fuse_kernel.h#fuse_in_header) structure, and each answer starts with a [fuse_out_header](http://opengrok.creo.hu/fuselib/xref/kernel/fuse_kernel.h#fuse_out_header) structure. 
 
-This is optionally followed then by some other data. The above mentioned message IDs are stored in the 
-    
-    unique
-
-field of these structures. 
+This is optionally followed then by some other data. The above mentioned message IDs are stored in the `unique` field of these structures. 
 
 I won't give here a precise description of the formats of the queries and answers, but I do give some pointers which can help you in finding them out. 
 
@@ -47,7 +32,6 @@ Another thing to take a look at is the [fuse_body_audit()](http://opengrok.creo.
 Yet other things are my [YAML](http://yaml.org) specifications. (These are part of a ruby FUSE client/server skeleton which was used for debugging the protocol implementation for FreeBSD.) 
 
 Here are the specs for the queries. This is [available](http://fuse4bsd.creo.hu/darcsweb/darcsweb.cgi?r=fuse4bsd;a=headblob;f=/tools/fuse-structs.yml) as a part of the fuse4bsd code, but for the sake of completeness, I also inline it. 
-    
     
     ---
     :opcodes:
@@ -220,7 +204,6 @@ Here are the specs for the queries. This is [available](http://fuse4bsd.creo.hu/
     
 
 And the other YAML which describes the format of the answers: 
-    
     
     ---
     :opcodes:
@@ -424,69 +407,32 @@ And the other YAML which describes the format of the answers:
       :u64: q
     
 
-The protocol version they describe is a bit old, but at least, you can see they include 
-    
-    fuse_kernel.h
-
-in a semi-parsed format, so 
-
-you can find out what version is exactly referred to and what has changed since then (_would be good if you updated them and send me the updated versions_). 
-
-The most interesting parts are the 
-    
-    typemap
-
-sections. These describe the format of the query/answer body (that is, the part which comes after the respective headers). 
-
-Eg. the entry: 
-    
+The protocol version they describe is a bit old, but at least, you can see they include `fuse_kernel.h` in a semi-parsed format, so you can find out what version is exactly referred to and what has changed since then. The most interesting parts are the _typemap_ sections. These describe the format of the query/answer body (that is, the part which comes after the respective headers). Eg. the entry: 
     
     FUSE_LINK:
       - fuse_link_in
       - char *
-    
-
+  
 tells you that the body of FUSE_LINK consists of a [fuse_link_in](http://opengrok.creo.hu/fuselib/xref/kernel/fuse_kernel.h#fuse_link_in) structure and a string. 
+   
+`FUSE_SETLKW: false` means that the body information for this operation is missing (_would be good if you found out and told me about that_). 
     
+`FUSE_RELEASE: 0` means that there is no body (message consists only of a header). 
     
-    FUSE_SETLKW: false
-    
+`FUSE_FORGET: -1` refers to an operation which follows the _unanswered query_ scheme. 
 
-This means that the body information for this operation is missing (_would be good if you found out and told me about that_). 
-    
-    
-    FUSE_RELEASE: 0
-    
-
-This means that there is no body (message consists only of a header). 
-    
-    
-    FUSE_FORGET: -1
-    
-
-This refers to an operation which follows the _unanswered query_ scheme. 
-
-Note that some body descriptions are (accidentally) truncated: eg. the for the 
-    
-    FUSE_RENAME
-
+Note that some body descriptions are (accidentally) truncated: eg. the for the FUSE_RENAME
 query we have 
-    
-    
+   
     FUSE_RENAME:
      - fuse_rename_in
      - char *
     
-
 while it should be 
     
-    
     FUSE_RENAME:
      - fuse_rename_in
      - char *
      - char *
-    
-
-_Would be good if you could find other occurrences of this bug. Please report them if you find one._
 
 I present the YAMLs as they looked like when I dealt with them last time. The protocol should be thoroughly researched before posting improved versions, so I didn't applied random fixes like the above. 
