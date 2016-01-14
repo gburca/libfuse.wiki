@@ -1,0 +1,1 @@
+* Update contributor list in `AUTHORS`: `git log --all --pretty="format:%an <%aE>" | sort -u`
