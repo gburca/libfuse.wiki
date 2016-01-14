@@ -3,6 +3,7 @@
 * Update `configure` script: `./makeconf.sh`
 * Build tarball, `./configure && make dist`
 * Extract tarball in temporary directory and test build
-* Tag release
+* Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse_x_y_z -m "Tagged release"`
+* Sign tarball, `gpg -sb --armor fuse-x.y.z.tar.gz`
 * Upload to GitHub
 * Write announcement to fuse-devel
