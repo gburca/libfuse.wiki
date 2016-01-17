@@ -1,5 +1,5 @@
 * Update contributor list in `AUTHORS`: `git log --all --pretty="format:%an <%aE>" | sort -u`
-* Update version in `configure.ac` and ChangeLog
+* Update version in `configure.ac`, ChangeLog and `lib/Makefile.am`
 * Update `configure` script: `./makeconf.sh`
 * Build tarball, `./configure && make dist`
 * Extract tarball in temporary directory and test build
