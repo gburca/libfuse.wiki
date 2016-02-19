@@ -289,3 +289,10 @@ Homepage: http://p2p-fs.sourceforge.net/
 
 Description
 A read-only peer-2-peer file system that allows sharing of files from different machines. Features include fault tolerance, load balancing, and providing a unified file view.
+
+**CryFS**
+
+Homepage: https://www.cryfs.org
+
+Description
+CryFS encrypts your files, so you can safely store them in the cloud (e.g. Dropbox).
