@@ -5,7 +5,7 @@
 * Upload API docs, `rm -r ../libfuse.github.io/doxygen && cp -a doc/html ../libfuse.github.io/doxygen`, `(cd ../libfuse.github.io && git commit --all`
 * Build tarball, `./configure && make dist`
 * Extract tarball in temporary directory and test build
-* Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse_x_y_z -m "Tagged release"`
+* Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse-x.y.z -m "Tagged release"` (**Note new tag format**, chosen to match tarball name, cf. issue #21)
 * Sign tarball, `gpg -sb --armor fuse-x.y.z.tar.gz`
 * Upload to GitHub
 * Write announcement to fuse-devel
