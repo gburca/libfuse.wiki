@@ -298,3 +298,12 @@ Homepage: https://www.cryfs.org
 
 Description
 CryFS encrypts your files, so you can safely store them in the cloud (e.g. Dropbox).
+
+
+**OutOfOrderFS**
+
+Homepage: https://github.com/vi/outoforderfs
+
+Author: Vitaly "_Vi" Shukela
+
+Description: For testing. Single-file "block" filesystem that filters writes to your device. Each write is delayed by random amount of time. Although user of the file does not see it, interrupting OutOfOrderFS throws away some recently written blocks (not preserving order, obviously), intentionally breaking abstraction. Old blocks will remain instead of some random recently written blocks. It is designed to emulate inconsistent removal of storage without proper flushing and test how well are filesystems and databases proofed against it.
