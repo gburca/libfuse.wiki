@@ -3,6 +3,8 @@ If you find outdated information, feel free to correct it.
 **PLEASE READ THIS BEFORE ADDING A NEW ENTRY**
 
 1. put your entry in a category if possible
+
+    > What categories? Unlike in SourceForge wiki, I don't see categories here. And the filesystem list is way shorter...
 1. new entries go at the end
 1. keep the descriptions short and sweet, a couple of lines is perfectly adequate. Details can go on the homepage or a separate article in this Wiki
 1. no new tags please, preferably only Author, Homepage, Description
