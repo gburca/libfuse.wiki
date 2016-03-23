@@ -12,10 +12,10 @@ Fsnotify does not work right now with FUSE based filesystems and networkfilesyst
 The public library of books is comparable with a directory with files on a server. When you are the only user, you don't need extra information what the directory contains, you know just by tracking every action you do: creating a file, modifying and/or removing it. The situation becomes complicated when some other system is also using this directory. A method to stay uptodate is polling the directory frequently, but requires extra work. Another method is 
 asking the server to inform you by sending information when somethings in the directory changes. With the current situation in Linux there is no way you as user can contact the remote server to ask to inform you. This is not because the protocol and the server do not support fschange notify. See for example in fs/cifs/cifssmb.c, line 6465 where cifs uses the NT_TRANSACT_NOTIFY_CHANGE method part of the SMB protocol. Windows and Samba fileservers also support this. The problem is that individual filesystems do not know a watch has been set, and thus cannot act upon it, for example by sending a message to the server to watch a directory for certain events, and to send a proper message back when something happens.
 The changes I suggest is:
-1. fsnotify informs filesystems like FUSE a watch with a certain mask has been set on an inode. 
-1. FUSE kernel module sends a message to the userspace daemon about this watch. 
-3. when the FUSE userspace daemon receives this message it can send a protocol specific message (like above in SMB) to the server/backend. (it can also ignore it). 
-4. when the FUSE userspace daemon receives a protocol specific fs change message, translate it into something Linux understands, and notify the FUSE kernel module. 
+1. fsnotify informs filesystems like FUSE a watch with a certain mask has been set on an inode.  
+2. FUSE kernel module sends a message to the userspace daemon about this watch.  
+3. when the FUSE userspace daemon receives this message it can send a protocol specific message (like above in SMB) to the server/backend. (it can also ignore it).  
+4. when the FUSE userspace daemon receives a protocol specific fs change message, translate it into something Linux understands, and notify the FUSE kernel module.  
 5. the FUSE kernel module notifies the fsnotify subsystem about the (remote) event. 
 
 As you see there are many steps necessary to make this work.
