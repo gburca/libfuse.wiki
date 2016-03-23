@@ -1,13 +1,13 @@
 ## Note
 This page is under construction. It's not complete yet, and certainly not ready for discussion.
 
-# Introduction
+## Introduction
 For some time now I've been asking myself why notify systems of the Linux kernel do not work with filesystems in userspace and networkfilesystems like cifs and nfs. The reason is described later in this document, but it took some time for to understand. I've been trying several methods to get this working, like a daemon in userspace which does the fs change notification on behalf of clients, and a connection via a socket with FUSE based filesystems and networkfilesystems like cifs and nfs. These were all too complicated, and right now I've found a sollution which is simple and intuitive, reason for me to try to implement this in FUSE ans possible set the first steps for cifs and nfs.
 
-# Some definitions
+## Some definitions
 In this document I describe the integration of FUSE and fsnotify, while most developers are interested in fanotify, inotify and dnotify. Since some time these fs change notify methods are based upon one and the same subsystem: fsnotify. And it's simple: when you make FUSE work with fsnotify, you automatically have support for inotify, fanotify and dnotify.
 
-# Why doesn't it work now?
+## Why doesn't it work now?
 Fsnotify does not work right now with FUSE based filesystems and networkfilesystems. Why? In short: the individual filesystems do not "know" a watch has been set, and thus cannot react on that. In more detail, consider the following example: suppose you borrow books at a public library, and you are the only user of that library. After informing once what the library has in store, you know exactly what is in the library at any time, just by looking at what you've borrowed: the library has in stock is the initial state minus what you've borrowed. This is not possible anymore when you are not the only user anymore. Suppose there is somebody else also borrowing books at this library (which is of course realistic). You cannot know what the library has in store anymore as simple as it whas when you were the only user. You can solve this by going to library very often, which is an intensive task. Easier is to ask someone who is working in the library (only if there is somebody!) to inform you when what books are returned and borrowed.  
 The public library of books is comparable with a directory with files on a server. When you are the only user, you don't need extra information what the directory contains, you know just by tracking every action you do: creating a file, modifying and/or removing it. The situation becomes complicated when some other system is also using this directory. A method to stay uptodate is polling the directory frequently, but requires extra work. Another method is 
 asking the server to inform to send information when somethings in the directory changes. With the current situation in Linux there is no way you as user can contact the remote server to ask to inform you. This is not because the protocol and the server do not support fschange notify. See for example in fs/cifs/cifssmb.c, line 6465 where cifs uses the NT_TRANSACT_NOTIFY_CHANGE method part of the SMB protocol. Windows and Samba fileservers also support this. The problem is that individual filesystems do not know a watch has been set, and thus cannot act upon it, for example by sending a message to the server to watch a directory for certain events, and to send a proper message back when something happens.
@@ -21,7 +21,7 @@ The changes I suggest is:
 As you see there are many steps necessary to make this work.
 Before going futher I think it's good to define what fsnotify for FUSE based filesystems is.
 
-# What is FUSE fsnotify?
+## What is FUSE fsnotify?
 
-In the example above about the public library, and asking someone working there to inform you, you only want to be informed about changes not initiated by you. This may look obvious to you, but a computer system may inform you about any event, regardless about who initaited it, unless you program it to do it differnt. So fsnotify for filesystems with a backend shared with others is a notify system to inform you about events initiated by others.
+In the example above about the public library, and asking someone working there to inform you, you only want to be informed about changes not initiated by you. This may look obvious to you, but a computer system may inform you about any event, regardless about who initaited it, unless you program it to do it differnt. So fsnotify for filesystems with a backend shared with others is a fs notify system to inform you about events initiated by others.
 
