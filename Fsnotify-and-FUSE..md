@@ -1,4 +1,4 @@
-# Note
+## Note
 This page is under construction. It's not complete yet, and certainly not ready for discussion.
 
 # Introduction
