@@ -22,9 +22,15 @@ Before going futher I think it's good to define what fsnotify for FUSE based fil
 ### What is FUSE fsnotify?
 In the example above about the public library, and asking someone working there to inform you, you only want to be informed about changes not initiated by you. This may look obvious to you, but a computer system may inform you about any event, regardless about who initaited it, unless you program it to do it different. So fsnotify for filesystems with a backend shared with others is a fs notify system to inform you about events initiated by others.
 
-### Important definitions
+### Important definitions and notes
 In this document I describe the integration of FUSE and fsnotify, while most developers are interested in fanotify, inotify and dnotify. Since some time these fs change notify methods are based upon one and the same subsystem: fsnotify. And it's simple: when you make FUSE work with fsnotify under the hood, you automatically have support for inotify, fanotify and dnotify.  
 Only watches on directories. With the tools inotify you can set a watch on a directory and a file. It's a good choice to only support watches on directories. When watching a file, set a watch on the parent directory, or poll it frequently.  
-Only support a subset of the possible events: creation and removal of entries in the watched directories and modifications of files looks a good start, with of course adding support for more events in mind.  
-Support for fsnotify in the kernel module and the userspace daemon should be completly voluntary: the setting of a watch for example should never block because the userspace daemon "forgets" to give a reply, or the connection with the backend is down.
+Only support a subset of the possible events: creation and removal of entries in the watched directories and modifications of files looks like a good start, with of course adding support for more events in mind.  
+Support for fsnotify in the kernel module and the userspace daemon should be completly voluntary: the setting of a watch for example should never block because the userspace daemon "forgets" to give a reply, or the connection with the backend is down.  
+Removal of the watch: besides the explicit removal of a watch, the userspace daemon should also remove the watch when the inode is removed, it should not rely on receiving the explicit command to remove the watch from the kernel.
+
+###Support in filesystems
+As described above SMB has support for fs change notify.  
+I'm not sure but have heard NFS 4 also supports it.  
+Webdav does not support it yet, due to limitations in the HTTP protocol (version 2 can support it, server can "push" content).  
 
