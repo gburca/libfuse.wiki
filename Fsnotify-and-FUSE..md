@@ -29,8 +29,16 @@ Only support a subset of the possible events: creation and removal of entries in
 Support for fsnotify in the kernel module and the userspace daemon should be completly voluntary: the setting of a watch for example should never block because the userspace daemon "forgets" to give a reply, or the connection with the backend is down.  
 Removal of the watch: besides the explicit removal of a watch, the userspace daemon should also remove the watch when the inode is removed, it should not rely on receiving the explicit command to remove the watch from the kernel.
 
-###Support in filesystems
+###Support in well known filesystems
 As described above SMB has support for fs change notify.  
 I'm not sure but have heard NFS 4 also supports it.  
 Webdav does not support it yet, due to limitations in the HTTP protocol (version 2 can support it, server can "push" content).  
+
+###Support in FUSE
+
+**Initialisation**
+
+At initialisation (FUSE_INIT) kernel module and userspace daemon should know the other side supports it. The best way to achieve that here is adding a capability bit. With the current fuse module (3.0) that will be something like:  
+FUSE_CAP_FSNOTIFY_SUPPORT      (1<<18)  
+When the userspace daemon receives this bit set in the fuse_conn_info struct, field capable, it knows the kernel does support it (and only then). The userspace daemon sends the same fuse_conn_info struct back, but then the desired capability bit in the field want. Only when the kernel module does support fsnotify, and the userspace daemon replies it wants this feature, the kernel should send the fsnotify related messages to the userspace daemon.
 
