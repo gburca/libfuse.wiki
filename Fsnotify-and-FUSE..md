@@ -39,7 +39,9 @@ Webdav does not support it yet, due to limitations in the HTTP protocol (version
 **Initialisation**
 
 At initialisation (FUSE_INIT) kernel module and userspace daemon should know the other side supports it. The best way to achieve that here is adding a capability bit. With the current fuse module (3.0) that will be something like:  
-FUSE_CAP_FSNOTIFY_SUPPORT      (1<<18)  
+
+`FUSE_CAP_FSNOTIFY_SUPPORT      (1<<18)`   
+
 When the userspace daemon receives this bit set in the fuse_conn_info struct, field capable, it knows the kernel does support it (and only then). The userspace daemon sends the same fuse_conn_info struct back, but then the desired capability bit in the field want. Only when the kernel module does support fsnotify, and the userspace daemon replies it wants this feature, the kernel should send the fsnotify related messages to the userspace daemon.
 
 **Sending a watch**
