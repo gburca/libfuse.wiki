@@ -42,3 +42,49 @@ At initialisation (FUSE_INIT) kernel module and userspace daemon should know the
 FUSE_CAP_FSNOTIFY_SUPPORT      (1<<18)  
 When the userspace daemon receives this bit set in the fuse_conn_info struct, field capable, it knows the kernel does support it (and only then). The userspace daemon sends the same fuse_conn_info struct back, but then the desired capability bit in the field want. Only when the kernel module does support fsnotify, and the userspace daemon replies it wants this feature, the kernel should send the fsnotify related messages to the userspace daemon.
 
+**Sending a watch**
+
+To send watch information to the userspace, two things are required:  
+. a new opcode: FUSE_FSNOTIFY
+. a struct to hold the information about the watch (eg mask).
+. bits defining the mask, eg FUSE equivalents for IN_CREATE, IN_ATTRIB and IN_DELETE etcetera (or FS_CREATE, FS_ATTRIB and FS_DELETE).
+Maybe you miss information about the inode (the inode number), this is standard part of the header, so no need to specify extra.  
+
+With the current fuse module the new opcode looks like:  
+
+FUSE_FSNOTIFY          = 46
+(part of enum fuse_opcode)  
+
+struct fuse_fsnotify_in {
+        uint64_t        mask;
+        uint32_t        action;
+        uint32_t        padding;
+};  
+where:
+mask decribing which events should be notified  
+action what happens to the watch (0=remove, 1=change, 2=new)  
+
+The set of defines for describing the individual events are required since the bits used by fsnotify are not available in the userspace. And second, it's a good thing to define a subset of events supported by fsnotify which are supported by FUSE. As I've mentioned earlier, only basic events are supported by FUSE: create, delete and modify, with extending it to attrib and others in mind.  
+Note by the way that inotify uses bits like IN_CREATE, IN_DELETE and IN_MODIFY which look different from the corresponding values used by fsnotify like FS_CREATE, FS_DELETE and FS_MODIFY, but have the exact same value. The same counts for the fanotify.
+
+To start with the events:  
+
+#define FUSE_FSNOTIFY_MODIFY            0x00000002
+#define FUSE_FSNOTIFY_ATTRIB            0x00000004
+#define FUSE_FSNOTIFY_MOVED_FROM        0x00000040
+#define FUSE_FSNOTIFY_MOVED_TO          0x00000080
+#define FUSE_FSNOTIFY_CREATE            0x00000100
+#define FUSE_FSNOTIFY_DELETE            0x00000200
+#define FUSE_FSNOTIFY_DELETE_SELF       0x00000400
+#define FUSE_FSNOTIFY_MOVE_SELF         0x00000800
+
+#define FUSE_FSNOTIFY_ISDIR             0x40000000
+
+#define FUSE_FSNOTIFY_SUPPORTED         ( FUSE_FSNOTIFY_MODIFY | FUSE_FSNOTIFY_ATTRIB | FUSE_FSNOTIFY_MOVED_FROM | FUSE_FSNOTIFY_MOVED_TO | FUSE_FSNOTIFY_CREATE | FUSE_FSNOTIFY_DELETE | FUSE_FSNOTIFY_DELETE_SELF | FUSE_FSNOTIFY_MOVE_SELF )
+
+The kernel module should test the mask of the desired watch it's supported:
+
+fuse_mask = fsnotify_mask & FUSE_FSNOTIFY_SUPPORTED  
+
+only if this value is changed compared to the previous value, a watch message should be send to the userspace.
+(previous=0, new>0 : new watch, previous>0, new>0 : changed watch, previous>0, new=0 : removed watch)  
