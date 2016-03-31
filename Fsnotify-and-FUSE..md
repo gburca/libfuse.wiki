@@ -82,9 +82,12 @@ To start with the events:
 
 `#define FUSE_FSNOTIFY_SUPPORTED         ( FUSE_FSNOTIFY_MODIFY | FUSE_FSNOTIFY_ATTRIB | FUSE_FSNOTIFY_MOVED_FROM | FUSE_FSNOTIFY_MOVED_TO | FUSE_FSNOTIFY_CREATE | FUSE_FSNOTIFY_DELETE | FUSE_FSNOTIFY_DELETE_SELF | FUSE_FSNOTIFY_MOVE_SELF )`  
 
+Note that there totally no bits for opening, access, write and close events. I think these are not required with FUSE with a remote backend.  
+
 The kernel module should test the mask of the desired watch it's supported:
 
 `fuse_mask = fsnotify_mask & FUSE_FSNOTIFY_SUPPORTED`  
 
-only if this value is changed compared to the previous value, a watch message should be send to the userspace.
+only if this value is changed compared to the previous value, a watch message should be send to the userspace.  
 (previous=0, new>0 : new watch, previous>0, new>0 : changed watch, previous>0, new=0 : removed watch)  
+
