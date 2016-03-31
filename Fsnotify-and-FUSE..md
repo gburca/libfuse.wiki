@@ -44,22 +44,22 @@ When the userspace daemon receives this bit set in the fuse_conn_info struct, fi
 
 **Sending a watch**
 
-To send watch information to the userspace, two things are required:  
-. a new opcode: FUSE_FSNOTIFY
-. a struct to hold the information about the watch (eg mask).
-. bits defining the mask, eg FUSE equivalents for IN_CREATE, IN_ATTRIB and IN_DELETE etcetera (or FS_CREATE, FS_ATTRIB and FS_DELETE).
+To send watch information to the userspace, three things are required:  
+. a new opcode: FUSE_FSNOTIFY  
+. a struct to hold the information about the watch (eg mask).  
+. bits defining the mask, eg FUSE equivalents for IN_CREATE, IN_ATTRIB and IN_DELETE etcetera (or FS_CREATE, FS_ATTRIB and FS_DELETE).  
 Maybe you miss information about the inode (the inode number), this is standard part of the header, so no need to specify extra.  
 
 With the current fuse module the new opcode looks like:  
 
-FUSE_FSNOTIFY          = 46
+`FUSE_FSNOTIFY          = 46`  
 (part of enum fuse_opcode)  
 
-struct fuse_fsnotify_in {
-        uint64_t        mask;
-        uint32_t        action;
-        uint32_t        padding;
-};  
+`struct fuse_fsnotify_in {`  
+`        uint64_t        mask;`  
+`        uint32_t        action;`  
+`        uint32_t        padding;`  
+`};`  
 where:
 mask decribing which events should be notified  
 action what happens to the watch (0=remove, 1=change, 2=new)  
@@ -90,4 +90,35 @@ The kernel module should test the mask of the desired watch it's supported:
 
 only if this value is changed compared to the previous value, a watch message should be send to the userspace.  
 (previous=0, new>0 : new watch, previous>0, new>0 : changed watch, previous>0, new=0 : removed watch)  
+
+The userspace daemon has to translate these FUSE_FSNOTIFY_ bits into a mask the backend understands when sending a the requested watch to the backend using protocol specific messages.  
+
+**Receiving events**
+
+When the userspace receives fs change/notify event messages from the backend, it should translate this into a FUSE_FSNOTIFY_ bits event. Again only when it's supported action should be taken:  
+
+`fuse_mask = translate_mask_from_backend(backend_mask) & FUSE_FSNOTIFY_SUPPORTED`
+
+Only if this value is not zero, a message should be send to the kernel module.  
+
+Sending of fsnotify events to the fuse kernel module is not yet supported. There is already a framework to notify the kernel module about various events, like readiness for poll, invalidate an inode and delete an entry. Making the sending of fs events to the kernel module is simply making use of that by extending it.  
+
+I've implemented it like:  
+
+`FUSE_NOTIFY_FSNOTIFY   = 7`  
+(part of enum fuse_notify_code)  
+
+The corresponding struct:  
+
+`struct fuse_notify_fsnotify_out {`  
+`        uint64_t        parent;`  
+`        uint64_t        mask;`  
+`        uint32_t        namelen;`  
+`        uint32_t        padding;`  
+`};`  
+
+If there is an event on child, namelen>0 and this struct is followed by the name of the entry.  
+
+
+
 
