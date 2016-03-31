@@ -68,7 +68,7 @@ The set of defines for describing the individual events are required since the b
 Note by the way that inotify uses bits like IN_CREATE, IN_DELETE and IN_MODIFY which look different from the corresponding values used by fsnotify like FS_CREATE, FS_DELETE and FS_MODIFY, but have the exact same value. The same counts for the fanotify.
 
 To start with the events:  
-
+`
 #define FUSE_FSNOTIFY_MODIFY            0x00000002
 #define FUSE_FSNOTIFY_ATTRIB            0x00000004
 #define FUSE_FSNOTIFY_MOVED_FROM        0x00000040
@@ -81,10 +81,10 @@ To start with the events:
 #define FUSE_FSNOTIFY_ISDIR             0x40000000
 
 #define FUSE_FSNOTIFY_SUPPORTED         ( FUSE_FSNOTIFY_MODIFY | FUSE_FSNOTIFY_ATTRIB | FUSE_FSNOTIFY_MOVED_FROM | FUSE_FSNOTIFY_MOVED_TO | FUSE_FSNOTIFY_CREATE | FUSE_FSNOTIFY_DELETE | FUSE_FSNOTIFY_DELETE_SELF | FUSE_FSNOTIFY_MOVE_SELF )
-
+`
 The kernel module should test the mask of the desired watch it's supported:
 
-fuse_mask = fsnotify_mask & FUSE_FSNOTIFY_SUPPORTED  
+`fuse_mask = fsnotify_mask & FUSE_FSNOTIFY_SUPPORTED`  
 
 only if this value is changed compared to the previous value, a watch message should be send to the userspace.
 (previous=0, new>0 : new watch, previous>0, new>0 : changed watch, previous>0, new=0 : removed watch)  
