@@ -1,5 +1,5 @@
-###  Note
-This page is under construction. It's not complete yet, and certainly not ready for discussion.
+###  Version
+Saturday 2 April 2016: first release.
 
 ### Introduction
 For some time now I've been asking myself why notify systems of the Linux kernel do not work with filesystems in userspace and networkfilesystems like cifs and nfs. The reason is described later in this document, but it took some time for to understand. I've been trying several methods to get this working, like a daemon in userspace which does the fs change notification on behalf of clients, and a connection via a socket with FUSE based filesystems and networkfilesystems like cifs and nfs. These were all too complicated, and right now I've found a sollution which is simple and intuitive, reason for me to try to implement this in FUSE ans possible set the first steps for cifs and nfs.
