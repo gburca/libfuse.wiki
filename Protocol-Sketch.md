@@ -17,13 +17,13 @@ Queries and answers have a message ID attribute. The server is expected to prese
 
 Each query and answer is self contained, there is no packet fragmentation like in TCP/IP. The whole FUSE session starts with a FUSE_INIT operation which (among other purposes) is used for negotiating the size limits of messages (in earlier versions of the protocol these limits were constants but now they can be effectively negotiated). 
 
-Each query starts with a [fuse_in_header](http://opengrok.creo.hu/fuselib/xref/kernel/fuse_kernel.h#fuse_in_header) structure, and each answer starts with a [fuse_out_header](http://opengrok.creo.hu/fuselib/xref/kernel/fuse_kernel.h#fuse_out_header) structure. 
+Each query starts with a [fuse_in_header](https://github.com/libfuse/libfuse/blob/fuse_2_9_5/include/fuse_kernel.h#L617) structure, and each answer starts with a [fuse_out_header](https://github.com/libfuse/libfuse/blob/fuse_2_9_5/include/fuse_kernel.h#L628) structure. 
 
 This is optionally followed then by some other data. The above mentioned message IDs are stored in the `unique` field of these structures. 
 
 I won't give here a precise description of the formats of the queries and answers, but I do give some pointers which can help you in finding them out. 
 
-The operation set and the structures involved in FUSE communication is described in the [fuse_kernel.h](http://fuse.cvs.sourceforge.net/fuse/fuse/kernel/fuse_kernel.h?&view=markup) file. 
+The operation set and the structures involved in FUSE communication is described in the [fuse_kernel.h](https://github.com/libfuse/libfuse/blob/fuse_2_9_5/include/fuse_kernel.h) file. 
 
 _Johan Rydberg_ has put together a [very readable description of the protocol](http://www.night.dataphone.se/~jrydberg/fuse.html) (out of wiki; also covers semantic aspects). It is somewhat out of date (not unlike the other resources...) 
 
@@ -413,7 +413,7 @@ The protocol version they describe is a bit old, but at least, you can see they 
       - fuse_link_in
       - char *
   
-tells you that the body of FUSE_LINK consists of a [fuse_link_in](http://opengrok.creo.hu/fuselib/xref/kernel/fuse_kernel.h#fuse_link_in) structure and a string. 
+tells you that the body of FUSE_LINK consists of a [fuse_link_in](https://github.com/libfuse/libfuse/blob/fuse_2_9_5/include/fuse_kernel.h#L394) structure and a string. 
    
 `FUSE_SETLKW: false` means that the body information for this operation is missing (_would be good if you found out and told me about that_). 
     
