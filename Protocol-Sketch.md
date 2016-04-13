@@ -25,7 +25,7 @@ I won't give here a precise description of the formats of the queries and answer
 
 The operation set and the structures involved in FUSE communication is described in the [fuse_kernel.h](https://github.com/libfuse/libfuse/blob/fuse_2_9_5/include/fuse_kernel.h) file. 
 
-_Johan Rydberg_ has put together a [very readable description of the protocol](http://www.night.dataphone.se/~jrydberg/fuse.html) (out of wiki; also covers semantic aspects). It is somewhat out of date (not unlike the other resources...) 
+_Johan Rydberg_ has put together a [very readable description of the protocol](https://web.archive.org/web/20070503133705/http://www.night.dataphone.se/~jrydberg/fuse.html) (out of wiki; also covers semantic aspects). It is somewhat out of date (not unlike the other resources...) 
 
 Another thing to take a look at is the [fuse_body_audit()](http://opengrok.creo.hu/fuse4bsd/xref/fuse_module/fuse_msg.c#fuse_body_audit) function of the FreeBSD FUSE kernel module. This function checks if answers are properly formatted, so reading this code can reveal you how answers for the certain operations look like. (As of writing this, it doesn't reflects the latest revision of the protocol, but it will get updated in the close future.) (Note that the Linux FUSE kernel module, albeit it's the _de facto_ standard client implementation, doesn't have such a central place for checking answer format, so it would be harder to find it out from that code.) 
 
