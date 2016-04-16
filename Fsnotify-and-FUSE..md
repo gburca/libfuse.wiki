@@ -143,3 +143,11 @@ touch "a file"
 when this operation is successfull, this will cause an inotify event describing the creation of the file. But also the backend will create an event. This should not be send to this host, so first the backend should filter this out. I do not know backends have these feature, but fanotify has the ability to check the pid of the process causing the event, and it's not too difficult for any backend using fanotify to compare this value with the pid of the process handling the fs operations for this host (if the backend uses a process per client...).  
 The userspace daemon should also filter events, it cannot rely on the backend. This filtering is only possible when it has it's own cache of inodes and entries.  
 
+**Add more info like who**
+
+Someone suggested that in a network, with a backend shared with others, it would be very nice to have information about who made the change. This looks like:  
+
+`sbon@remotehost`  
+`jan@mydomain`  
+
+This may work with FUSE, but fsnotify cannot add this info to the events as far as I can see.
