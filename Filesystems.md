@@ -1,43 +1,5 @@
 If you find outdated information, feel free to correct it.
 
-**PLEASE READ THIS BEFORE ADDING A NEW ENTRY**
-
-1. put your entry in a category if possible
-
-    > What categories? Unlike in SourceForge wiki, I don't see categories here. And the filesystem list is way shorter...
-1. new entries go at the end
-1. keep the descriptions short and sweet, a couple of lines is perfectly adequate. Details can go on the homepage or a separate article in this Wiki
-1. no new tags please, preferably only Author, Homepage, Description
-
-**Run-Time-Access**
-
-Author: Bob Smith / bsmith at linuxtoys org
-
-Homepage: http://www.runtimeaccess.com/
-
-Description
-RTA is a specialized memory resident interface to the internal data of your application. It is not a stand-alone server but a library which attaches to your program and offers up your program's internal structures and arrays as tables in a database and as files in a virtual file system.
-
-**KIO Fuse Gateway**
-
-Author: Alexander Neundorf / neundorf at kde org
-
-Homepage: http://kde.ground.cz/tiki-index.php?page=KIO+Fuse+Gateway
-
-Description
-This gateway makes it possible to mount ioslaves or a general ioslave-gateway via fuse and make them this way available to all linux apps.
-
-**LUFS bridge**
-
-Status: alpha
-
-Author: Miklos Szeredi / miklos at szeredi hu
-
-Homepage: http://sourceforge.net/project/showfiles.php?group_id=121684&package_id=132803
-
-Description
-This is a modified LUFS daemon, which uses the FUSE kernel module. It is binary compatible with existing LUFS filesystems, so no recompilation is needed.
-
 **mcachefs**
 
 Author: Michael Still / mikal at stillhq com
@@ -46,24 +8,6 @@ Homepage: http://lists.samba.org/archive/linux/2004-March/010211.html
 
 Description
 mcachefs is a simple caching filesystem for Linux using FUSE. It works by copying the file that you asked for when the file is opened, and then using that copy for all subsequent requests for the file. This is really a fairly naive approach to caching, and will be improved in the future.
-
-**Logic File System**
-
-Author: Yoann padioleau (padiolea@irisa.fr)
-
-Homepage: http://lfs.irisa.fr/~pad/soft/LFSWEB
-
-Description
-It's something like Spotlight from Apple and WinFS from Microsoft, just better. For details see LfsDetails.
-
-**GnomeVFS2 FUSE**
-
-Author: Christian Pellegrin (chripell at gmail dot com)
-
-Homepage: http://www.evolware.org/chri/
-
-Description
-Gateway between FUSE and Gnome VFS2. Allows you to mount everything that Nautilus can and looks like a directory.
 
 **Afuse**
 
@@ -74,15 +18,6 @@ Homepage: http://afuse.sourceforge.net/
 Description
 A FUSE based automounter.
 
-**Mountlo**
-
-Author: Miklos Szeredi / miklos at szeredi hu
-
-Homepage: http://sourceforge.net/project/showfiles.php?group_id=121684&package_id=150116
-
-Description
-Loopback mount filesystem- or disk-images without root privileges. All filesystems present in the Linux kernel are supported. It works by mounting the image inside a User Mode Linux instance and exporing it with FUSE. Despite the crude approach it's reasonably fast.
-
 **fuse_adfs**
 
 Author: David Boddie / david at boddie org uk
@@ -91,24 +26,6 @@ Homepage: http://www.boddie.org.uk/david/Projects/Python/FUSE/
 
 Description
 The fuse_adfs module uses FUSE to present the contents of ADFS reading facilities. The filesystem translates ADFS-style filenames to Unix-friendly ones and adds suffixes to filenames to help applications recognize certain types of files.
-
-**localfs**
-
-Author: Victor Porton
-
-Homepage: http://freesoft.portonvictor.org/virtual-filesystems.xml
-
-Description
-Simply mirrors a directory, just like a directory hardlink. Intended mainly for testing and example.
-
-**dereferencefs**
-
-Author: Victor Porton
-
-Homepage: http://freesoft.ex-code.com/virtual-filesystems.xml
-
-Description
-Dereferences all symlinks (symbolic links) in a directory. When a symlink is moved, it is automatically updated to continue to point to the same file.
 
 **fsfipi & vaves**
 
