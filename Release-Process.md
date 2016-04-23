@@ -1,3 +1,4 @@
+* Check that all issues targeted for release have been fixed (look at Milestones)
 * Update contributor list in `AUTHORS`: `git log --all --pretty="format:%an <%aE>" | sort -u`
 * Update version in `configure.ac`, ChangeLog and `lib/Makefile.am`
 * Update `configure` script: `./makeconf.sh`
