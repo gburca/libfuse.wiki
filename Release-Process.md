@@ -13,5 +13,5 @@
 * Extract tarball in temporary directory and test build
 * Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse-x.y.z -m "Tagged release"` (**Note new tag format**, chosen to match tarball name, cf. issue #21)
 * Sign tarball, `gpg -sb --armor fuse-x.y.z.tar.gz`
-* Upload to GitHub
+* Push to GitHub (don't forget tags!) and create release
 * Write announcement to fuse-devel
