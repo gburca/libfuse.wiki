@@ -2,7 +2,13 @@
 * Update version in `configure.ac`, ChangeLog and `lib/Makefile.am`
 * Update `configure` script: `./makeconf.sh`
 * Generate API documentation, `doxygen doc/Doxyfile`
-* Upload API docs, `rm -r ../libfuse.github.io/doxygen && cp -a doc/html ../libfuse.github.io/doxygen`, `(cd ../libfuse.github.io && git commit --all`
+* Upload API docs:
+  * `rm -r ../libfuse.github.io/doxygen && cp -a doc/html ../libfuse.github.io/doxygen`
+  * `pushd ../libfuse.github.io`
+  * `git add doxygen/`
+  * `git commit --all -m "Re-generated doxygen documentation"`
+  * `git push`
+  * `popd`
 * Build tarball, `./configure && make dist`
 * Extract tarball in temporary directory and test build
 * Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse-x.y.z -m "Tagged release"` (**Note new tag format**, chosen to match tarball name, cf. issue #21)
