@@ -38,7 +38,7 @@ Webdav does not support it yet, due to limitations in the HTTP protocol (version
 
 **Initialization**
 
-At initialisation (FUSE_INIT) kernel module and userspace daemon should know the other side supports it. The best way to achieve that here is adding a capability bit. With the current fuse module (3.0) that will be something like:  
+At initialization (FUSE_INIT) kernel module and userspace daemon should know the other side supports it. The best way to achieve that here is adding a capability bit. With the current fuse module (3.0) that will be something like:  
 
 `FUSE_CAP_FSNOTIFY_SUPPORT      (1<<18)`   
 
