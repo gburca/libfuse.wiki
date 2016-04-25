@@ -36,7 +36,7 @@ Webdav does not support it yet, due to limitations in the HTTP protocol (version
 
 ###Support in FUSE
 
-**Initialisation**
+**Initialization**
 
 At initialisation (FUSE_INIT) kernel module and userspace daemon should know the other side supports it. The best way to achieve that here is adding a capability bit. With the current fuse module (3.0) that will be something like:  
 
@@ -125,7 +125,7 @@ If there is an event on child, namelen>0 and this struct is followed by the name
 **Extra bit required?**
 
 I've got fsnotify for fuse working on my own system, and introduced here a new bit to the mask in the inotify_add_watch call, IN_REMOTE. If this bit is set, and only then, the underlying filesystem is notified.  
-I think it's a good thing to give users the choice to monitor the backend also for changes. But on the maillist of fuse-dev someone commented that this will is undesired, cause the applications used are closed source, and it's very unlikely the vendor will modify these. This is of course a problem.  
+I think it's a good thing to give users the choice to monitor the backend also for changes. But on the maillist of fuse-dev someone commented that this is undesired, cause the applications used are closed source, and it's very unlikely the vendor will modify these. This is of course a problem.  
 
 It's also possible to add a kernel option under fsnotify, giving the choice to support the forwarding of the watch to the filesystem. And every filesystem for which this is a feature (cifs, nfs, fuse,...) has this option also (only if fsnotify supports it), simular like the support for fs-cache. 
 
