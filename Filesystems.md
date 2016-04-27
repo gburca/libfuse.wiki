@@ -224,3 +224,12 @@ Homepage: https://github.com/vi/outoforderfs
 Author: Vitaly "_Vi" Shukela
 
 Description: For testing. Single-file "block" filesystem that filters writes to your device. Each write is delayed by random amount of time. Although user of the file does not see it, interrupting OutOfOrderFS throws away some recently written blocks (not preserving order, obviously), intentionally breaking abstraction. Old blocks will remain instead of some random recently written blocks. It is designed to emulate inconsistent removal of storage without proper flushing and test how well are filesystems and databases proofed against it.
+
+
+**GDFS**
+
+Homepage: https://github.com/robin-thomas/GDFS
+
+Author: Robin Thomas
+
+Description: GDFS or Google File System allows you to mount your Google Drive account on Linux.
