@@ -233,3 +233,12 @@ Homepage: https://github.com/robin-thomas/GDFS
 Author: Robin Thomas
 
 Description: GDFS or Google File System allows you to mount your Google Drive account on Linux.
+
+
+**NFS**
+
+Homepage: https://github.com/sahlberg/fuse-nfs
+
+Author: Ronnie Sahlberg
+
+Description: A userspace NFSv3 client that allows you to mount a remote NFS share. (Most useful for platforms that do not have native built-in NFS support.)
