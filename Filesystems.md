@@ -242,3 +242,12 @@ Homepage: https://github.com/sahlberg/fuse-nfs
 Author: Ronnie Sahlberg
 
 Description: A userspace NFSv3 client that allows you to mount a remote NFS share. (Most useful for platforms that do not have native built-in NFS support.)
+
+
+**ECM**
+
+Homepage: https://github.com/sahlberg/fuse-unecm
+
+Author: Ronnie Sahlberg
+
+Description: An overlay filesystem that uncompresses ECM files on the fly.
