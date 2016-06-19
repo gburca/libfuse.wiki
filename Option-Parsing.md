@@ -105,15 +105,15 @@ Examples:
                          "    -o nomybool\n"
                          "    -n NUM           same as '-omynum=NUM'\n"
                          "    --mybool=BOOL    same as 'mybool' or 'nomybool'\n"
-                         , outargs-&gt;argv[0]);
+                         , outargs->argv[0]);
                  fuse_opt_add_arg(outargs, "-ho");
-                 fuse_main(outargs-&gt;argc, outargs-&gt;argv, &my_operations, NULL);
+                 fuse_main(outargs->argc, outargs->argv, &my_operations, NULL);
                  exit(1);
     
          case KEY_VERSION:
                  fprintf(stderr, "Myfs version %s\n", PACKAGE_VERSION);
                  fuse_opt_add_arg(outargs, "--version");
-                 fuse_main(outargs-&gt;argc, outargs-&gt;argv, &my_operations, NULL);
+                 fuse_main(outargs->argc, outargs->argv, &my_operations, NULL);
                  exit(0);
          }
          return 1;
