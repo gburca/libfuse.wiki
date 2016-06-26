@@ -250,4 +250,4 @@ Homepage: https://github.com/sahlberg/fuse-unecm
 
 Author: Ronnie Sahlberg
 
-Description: An overlay filesystem that uncompresses ECM files on the fly.
+Description: An overlay filesystem that uncompresses ECM files on the fly. ECM is a compression for disk images commonly used by various game system emulators such as PCSX.
