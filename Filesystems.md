@@ -251,3 +251,12 @@ Homepage: https://github.com/sahlberg/fuse-unecm
 Author: Ronnie Sahlberg
 
 Description: An overlay filesystem that uncompresses ECM files on the fly. ECM is a compression for disk images commonly used by various game system emulators such as PCSX.
+
+
+**BGZIP**
+
+Homepage: https://github.com/sahlberg/fuse-bgzip
+
+Author: Ronnie Sahlberg
+
+Description: An overlay filesystem that uncompresses indexed GZIP files on the fly. This allows to access the content of large GZIP files without first having to uncompress them. Use bgzip -i to create indexed GZIP files.
