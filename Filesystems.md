@@ -260,3 +260,12 @@ Homepage: https://github.com/sahlberg/fuse-bgzip
 Author: Ronnie Sahlberg
 
 Description: An overlay filesystem that uncompresses indexed GZIP files on the fly. This allows to access the content of large GZIP files without first having to uncompress them. Use bgzip -i to create indexed GZIP files.
+
+
+**mergerfs**
+
+Homepage: https://github.com/trapexit/mergerfs
+
+Author: trapexit
+
+Description: mergerfs is a union filesystem geared towards simplifying storage and management of files across numerous commodity storage devices. It is similar to mhddfs, unionfs, and aufs.
