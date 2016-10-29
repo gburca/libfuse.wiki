@@ -2,7 +2,7 @@
 * Update contributor list in `AUTHORS`: `git log --all --pretty="format:%an <%aE>" | sort -u`
 * Update version in `configure.ac`, ChangeLog and `lib/Makefile.am`
 * Update `configure` script: `./makeconf.sh`
-* Generate API documentation, `(cd doc; doxygen Doxyfile)`
+* Generate API documentation, `doxygen doc/Doxyfile`
 * Upload API docs:
   * `rm -r ../libfuse.github.io/doxygen && cp -a doc/html ../libfuse.github.io/doxygen`
   * `pushd ../libfuse.github.io`
