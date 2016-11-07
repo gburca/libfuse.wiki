@@ -5,11 +5,7 @@
 * Generate API documentation, `doxygen doc/Doxyfile`
 * Upload API docs:
   * `rm -r ../libfuse.github.io/doxygen && cp -a doc/html ../libfuse.github.io/doxygen`
-  * `pushd ../libfuse.github.io`
-  * `git add doxygen/`
-  * `git commit --all -m "Re-generated doxygen documentation"`
-  * `git push`
-  * `popd`
+  * `(cd ../libfuse.github.io; git add doxygen/; git commit --all -m "Re-generated doxygen documentation"; git push)`
 * Build tarball, `./configure && make dist`
 * Extract tarball in temporary directory and test build:
   * `make clean && make -j4 test`
