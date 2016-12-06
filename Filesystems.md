@@ -27,6 +27,21 @@ Homepage: http://www.boddie.org.uk/david/Projects/Python/FUSE/
 Description
 The fuse_adfs module uses FUSE to present the contents of ADFS reading facilities. The filesystem translates ADFS-style filenames to Unix-friendly ones and adds suffixes to filenames to help applications recognize certain types of files.
 
+**gitfs**
+https://github.com/PressLabs/gitfs
+
+**ipfs**
+https://github.com/ipfs/ipfs
+Bit-torrent+Git+blockchain+fs
+
+**davfs2**
+https://savannah.nongnu.org/projects/davfs2
+Allows you access to WebDAV storages, including cloud ones.
+
+**s3fs-fuse**
+Access to Amazon S3 cloud storage
+https://github.com/s3fs-fuse/s3fs-fuse
+
 **fsfipi & vaves**
 
 Author: Václav Jůza / vaclavjuza at gmail dot com
