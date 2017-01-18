@@ -219,7 +219,7 @@ Reduces the disk space used by a subversion working copy with large and/or many 
 
 **p2p-fs**
 
-Homepage: http://p2p-fs.sourceforge.net/
+Homepage: http://p2p-fs.sourceforge.net/ (last update: 2008)
 
 Description
 A read-only peer-2-peer file system that allows sharing of files from different machines. Features include fault tolerance, load balancing, and providing a unified file view.
