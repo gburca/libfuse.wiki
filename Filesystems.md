@@ -287,7 +287,7 @@ Description: mergerfs is a union filesystem geared towards simplifying storage a
 
 **LoggedFS**
 
-Homepage: https://github.com/trapexit/mergerfs
+Homepage: https://github.com/rflament/loggedfs
 
 Author: rflament
 
