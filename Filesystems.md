@@ -284,3 +284,11 @@ Homepage: https://github.com/trapexit/mergerfs
 Author: trapexit
 
 Description: mergerfs is a union filesystem geared towards simplifying storage and management of files across numerous commodity storage devices. It is similar to mhddfs, unionfs, and aufs.
+
+**LoggedFS**
+
+Homepage: https://github.com/trapexit/mergerfs
+
+Author: rflament
+
+Description: LoggedFS is a fuse-based filesystem which can log every operations that happens in it.
