@@ -292,3 +292,11 @@ Homepage: https://github.com/rflament/loggedfs
 Author: rflament
 
 Description: LoggedFS is a fuse-based filesystem which can log every operations that happens in it.
+
+**MooseFS**
+
+Author: Jakub Kruszona-Zawadzki, Core Technology Sp. z o.o.
+
+Homepage: https://github.com/moosefs/moosefs | https://moosefs.com
+
+Description: MooseFS is a Petabyte Open Source Network Distributed File System. It is easy to deploy and maintain, fault tolerant, highly performing, easily scalable, POSIX compliant. MooseFS Client (`moosefs-client` / `mfsmount`) uses FUSE to mount Moose File System.
