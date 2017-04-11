@@ -308,5 +308,4 @@ Author: François Hissel / francois dot hissel at gmail com
 
 Homepage: https://github.com/frodonh/scriptfs
 
-Description
-ScriptFS is a new file system which merely replicates a local file system, but replaces all files detected as "scripts" by the result of their execution.
+Description: ScriptFS is a new file system which merely replicates a local file system, but replaces all files detected as "scripts" by the result of their execution.
