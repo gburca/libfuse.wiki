@@ -12,6 +12,7 @@
   * `sudo sudo chown root:root build/util/fusermount3`
   * `sudo chmod 4755 build/util/fusermount3`
   * `(cd build; python3 -m pytest test/)`
+  * `./configure && make -j8`
 * Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse-x.y.z -m "Tagged release"` (**Note new tag format**, chosen to match tarball name, cf. issue #21)
 * Sign tarball, `gpg -sb --armor fuse-x.y.z.tar.gz`
 * Push to GitHub (don't forget tags!) and create release
