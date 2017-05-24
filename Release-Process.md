@@ -1,6 +1,6 @@
 * Check that all issues targeted for release have been fixed (look at Milestones)
 * Update contributor list in `AUTHORS`: `git log --all --pretty="format:%an <%aE>" | sort -u`
-* Update version in `configure.ac`, ChangeLog and `lib/Makefile.am`
+* Update version in `ChangeLog.rst`, `meson.build`, `configure.ac`, and `lib/Makefile.am`
 * Update `configure` script: `./makeconf.sh`
 * Generate API documentation, `doxygen doc/Doxyfile`
 * Upload API docs:
