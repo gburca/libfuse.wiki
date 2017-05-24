@@ -16,4 +16,4 @@
 * Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse-x.y.z -m "Tagged release"` (**Note new tag format**, chosen to match tarball name, cf. issue #21)
 * Sign tarball, `gpg -sb --armor fuse-x.y.z.tar.gz`
 * Push to GitHub (don't forget tags!) and create release
-* Write announcement to fuse-devel
+* Write announcement to fuse-devel. Mention contributors (find with eg. `git log --pretty="format:%an <%aE>" fuse-3.0.1..fuse-3.0.2 | sort -u`)
