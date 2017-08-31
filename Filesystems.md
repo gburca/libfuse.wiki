@@ -311,10 +311,10 @@ Homepage: https://github.com/frodonh/scriptfs
 Description: ScriptFS is a new file system which merely replicates a local file system, but replaces all files detected as "scripts" by the result of their execution.
 
 
-**MergeFS**
+**mfs**
 
 Author: Alain Bénédetti / alainb06 at free fr
 
 Homepage: https://github.com/Bylon/mfs
 
-Description: MergeFS (mfs) virtually merge several files into a single file. This is useful to save I/O thus time (and SSD wear) when you need random read access or seek (ex. unrar, vlc, mount an ISO image, etc... from several 'split files') and thus can't use the standard 'named pipes' feature.
+Description: mfs (Merge FS) __virtually__ merges several files into a single file (as with a `cat` command). This is useful to save I/O thus time (and SSD wear) when you need random read access or seek (ex. unrar, vlc, mount an ISO image, etc... from several 'split files') and thus can't use the standard 'named pipes' feature.
