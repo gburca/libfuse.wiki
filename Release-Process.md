@@ -12,4 +12,4 @@
   * `rm -r ../libfuse.github.io/doxygen && cp -a doc/html ../libfuse.github.io/doxygen`
   * `(cd ../libfuse.github.io; git add doxygen/; git commit --all -m "Re-generated doxygen documentation"; git push)`
 * Push to GitHub (don't forget tags!) and create release
-* Write announcement to fuse-devel. Mention contributors (find with eg. `git log --pretty="format:%an <%aE>" fuse-3.0.1..fuse-3.0.2 | sort -u`)
+* Write announcement to fuse-devel. Mention contributors.
