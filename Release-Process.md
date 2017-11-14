@@ -4,6 +4,7 @@
 * Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse-x.y.z -m "Tagged release"`
 * Build tarball, `./make_release_tarball.sh`
 * Test build:
+  * `cd fuse-x.y.z`
   * `md build && (cd build && meson .. && ninja)`
   * `sudo sudo chown root:root build/util/fusermount3`
   * `sudo chmod 4755 build/util/fusermount3`
