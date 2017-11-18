@@ -318,3 +318,11 @@ Author: Alain Bénédetti / alainb06 at free fr
 Homepage: https://github.com/Bylon/mfs
 
 Description: mfs (Merge FS) __virtually__ merges several files into a single file (as with a `cat` command). This is useful to save I/O thus time (and SSD wear) when you need random read access or seek (ex. unrar, vlc, mount an ISO image, etc... from several 'split files') and thus can't use the standard 'named pipes' feature.
+
+**rotatefs**
+
+Author: Fábio Roberto Teodoro
+
+Homepage: https://github.com/frt/rotatefs
+
+Description: FUSE filesystem that removes the oldest file whenever there is no space left to do some operation.
