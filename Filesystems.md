@@ -71,6 +71,20 @@ Homepage: https://www.uitwisselplatform.nl/projects/yacufs
 Description
 Yacufs is a virtual file system that is able to convert your files on-the-fly. It allows you to access various file types as a single file type. For instance you can access your music library containing .ogg, .flac and .mp3 files, but see them all as if being .mp3 files.
 
+
+**rclone**
+
+Author: Nick Craig-Wood | https://www.craig-wood.com/nick/
+
+Homepage: https://rclone.org/
+
+Github: https://github.com/ncw/rclone
+
+Description
+
+"rsync for cloud storage" - Google Drive, Amazon Drive, S3, Dropbox, Backblaze B2, One Drive, Swift, Hubic, Cloudfiles, Google Cloud Storage, Yandex File.
+It also allows mounting of the sync target using FUSE.
+
 **ferrisfuse**
 
 Author: Ben Martin
