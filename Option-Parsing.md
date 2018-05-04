@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 
 FUSE provides some ways to simplify option handling. You may parse the arguments and manually tell FUSE about them or you may ask FUSE to parse the command line for you. 
 
@@ -13,11 +13,11 @@ struct fuse_args args = FUSE_ARGS_INIT(0, NULL);
 // the command line as received by main
 struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
 ```
-## fuse_opt_add_arg
+### fuse_opt_add_arg
 
 This function lets you to manually add arguments to the `struct fuse_args` list. The `fuse_args *args` parameter must point to a fuse_args list where the new argument will be stored. The `char *argv` parameter is the the argument to be added to the fuse_args list. 
 
-## fuse_opt_parse
+### fuse_opt_parse
 
 This function parses the options (optionally with your help). Arguments are:
 
@@ -31,7 +31,7 @@ This function parses the options (optionally with your help). Arguments are:
 
 In the example below, we assume a command line syntax where the arguments specific to some filesystem implementation are mixed with the FUSE native arguments. 
 
-Examples: 
+## Examples
     
 ```c
 static int myfs_opt_proc(void *data, const char *arg, int key, struct fuse_args *outargs) {
@@ -47,8 +47,10 @@ int main(int argc, char *argv[]) {
      fuse_opt_parse(&args, NULL, NULL, myfs_opt_proc);
      return fuse_main(args.argc, args.argv, &my_operations, NULL);
 }
+```
 
-//This one adds a new argument before calling fuse_main():
+This one adds a new argument before calling `fuse_main()`:
+```c
 int main(int argc, char *argv[]) {
      struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
 
@@ -57,8 +59,10 @@ int main(int argc, char *argv[]) {
 
      return fuse_main(args.argc, args.argv, &my_operations, NULL);
 }
+```
 
-//And a more complex example:
+And a more complex example:
+```c
 struct myfs_config {
      int mynum;
      char *mystring;
