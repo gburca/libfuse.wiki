@@ -112,13 +112,13 @@ static int myfs_opt_proc(void *data, const char *arg, int key, struct fuse_args 
                      "    --mybool=BOOL    same as 'mybool' or 'nomybool'\n"
                      , outargs->argv[0]);
              fuse_opt_add_arg(outargs, "-h");
-             fuse_main(outargs->argc, outargs->argv, NULL, NULL);
+             fuse_main(outargs->argc, outargs->argv, &my_operations, NULL);
              exit(1);
 
      case KEY_VERSION:
              fprintf(stderr, "Myfs version %s\n", PACKAGE_VERSION);
              fuse_opt_add_arg(outargs, "--version");
-             fuse_main(outargs->argc, outargs->argv, NULL, NULL);
+             fuse_main(outargs->argc, outargs->argv, &my_operations, NULL);
              exit(0);
      }
      return 1;
