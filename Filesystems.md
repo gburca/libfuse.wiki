@@ -338,7 +338,7 @@ Author: Alain Bénédetti / alainb06 at free fr
 
 Homepage: https://gitlab.com/BylonAkila/mfs
 
-Description: mfs (Merge FS) __virtually__ merges several files into a single file (as with a `cat` command). This is useful to save I/O thus time (and SSD wear) when you need random read access or seek (ex. unrar, vlc, mount an ISO image, etc... from several 'split files') and thus can't use the standard 'named pipes' feature.
+Description: mfs (Merge FS) __virtually__ merges several files into a single file (as with a `cat` command). This is useful to save I/O thus time (and SSD wear) when you need random read access or seek (ex. unrar, vlc, mount an ISO image, etc... from several 'split files') and thus can't use the standard 'named pipes' feature. Also works with block devices, allowing you, for example, to simulate a write to /dev/sdX and test it before doing any harm to your partitions.
 
 **rotatefs**
 
