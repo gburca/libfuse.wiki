@@ -363,3 +363,21 @@ Author: Fufu Fang
 Homepage: https://github.com/fangfufu/httpdirfs
 
 Description: HTTPDirFS allows you to mount a HTTP directory listing. 
+
+
+**astreamfs**
+
+Author: Alain Bénédetti / alainb06 at free fr
+
+Homepage: https://gitlab.com/BylonAkila/astreamfs
+
+A much more powerful way to mount your http(s) files. The core idea is performance when you need to stream, and most actions involve some streaming. httpfs (see above) was not relevant when streaming an https link due to it naively doing one request per read block, incurring each time the https handshake plus network latency. On top of what you could already do with httpfs, it has numerous options borrowed from curl (follow locations, basic authentication, remote name, etc...)  and also allows mounting several URLs so that you could for instance unrar a split archive you have on a "cloud" without having to first download the rar-chunks locally... and that also works if your rar-chunks are split on several servers. You can also mount your "cloud storage" locally (1fichier, uptobox, etc...), with the help of a simple script. You have a script example for 1fichier storage. The only requirement is still that the http(s) server handles ranges, and of course it is a read-only mount!
+
+**1fichierfs**
+
+Author: Alain Bénédetti / alainb06 at free fr
+
+Homepage: https://gitlab.com/BylonAkila/astreamfs
+
+That is an specialisation of astreamfs to your 1fichier cloud storage, using the API provided by 1fichier.
+So you don't need the script any more, you only need to provide your API key and the mountpoint (other options are at you convenience).
