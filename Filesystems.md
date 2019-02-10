@@ -381,3 +381,11 @@ Homepage: https://gitlab.com/BylonAkila/astreamfs
 
 That is an specialisation of astreamfs to your 1fichier cloud storage, using the API provided by 1fichier.
 So you don't need the script any more, you only need to provide your API key and the mountpoint (other options are at you convenience).
+
+**fuse-wsfs**
+
+Author: Falk Werner
+
+Homepage: https://github.com/falk-werner/fuse-wsfs
+
+Allows to attach a remote filesystem via websockets.
