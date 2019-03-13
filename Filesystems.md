@@ -1,5 +1,15 @@
 If you find outdated information, feel free to correct it.
 
+**limit-fs**
+
+Author: Danilo Abbasciano / danilo at piumalab org
+
+Homepage: https://github.com/piuma/limit-fs
+
+Description
+limit-fs is a filesystem that removes the oldest files whenever the used space reaches the set limit percentage.
+You can use it in a no empty directory, anything you write in will be written in the underlying filesystem. After unmounting it all files remain in the unmounted directory.
+
 **mcachefs**
 
 Author: Michael Still / mikal at stillhq com
