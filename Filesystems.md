@@ -2,7 +2,7 @@ If you find outdated information, feel free to correct it.
 
 **limit-fs**
 
-Author: Danilo Abbasciano / danilo at piumalab org
+Author: Danilo Abbasciano / danilo at piumalab.org
 
 Homepage: https://github.com/piuma/limit-fs
 
