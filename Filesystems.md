@@ -324,6 +324,15 @@ Author: rflament
 
 Description: LoggedFS is a fuse-based filesystem which can log every operations that happens in it.
 
+**LoggedFS-python**
+
+Homepage: https://github.com/pleiszenburg/loggedfs-python
+
+Author: [Sebastian M. Ernst](http://www.pleiszenburg.de?fuse)
+
+Description: LoggedFS-python is a FUSE-based filesystem which can log every operation that happens in it.
+It is a pure Python re-implementation of [LoggedFS](https://github.com/rflament/loggedfs) by [Rémi Flament](https://github.com/rflament) maintaining CLI compatibility. The project is heavily inspired by [Stavros Korokithakis](https://github.com/skorokithakis) 2013 blog post entitled ["Writing a FUSE filesystem in Python"](https://www.stavros.io/posts/python-fuse-filesystem/) ([source code repository](https://github.com/skorokithakis/python-fuse-sample)). The filesystem is fully [POSIX](https://en.wikipedia.org/wiki/POSIX) compliant, passing the [pjdfstest test-suite](https://github.com/pjd/pjdfstest), a descendant of FreeBSD's [fstest](https://github.com/zfsonlinux/fstest). It furthermore passes stress tests with fsx-linux based on the [fsx-flavor](http://codemonkey.org.uk/projects/fsx/)  released by the [Linux Test Project](https://github.com/linux-test-project/ltp). It is intended to be suitable for production systems.
+
 **MooseFS**
 
 Author: Jakub Kruszona-Zawadzki, Core Technology Sp. z o.o.
