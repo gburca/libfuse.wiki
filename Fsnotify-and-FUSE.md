@@ -29,7 +29,7 @@ Only support a subset of the possible events: creation and removal of entries in
 Support for fsnotify in the kernel module and the userspace daemon should be completly voluntary: the setting of a watch for example should never block because the userspace daemon "forgets" to give a reply, or the connection with the backend is down.  
 Removal of the watch: besides the explicit removal of a watch, the userspace daemon should also remove the watch when the inode is removed, it should not rely on receiving the explicit command to remove the watch from the kernel.
 
-###Support in well known filesystems
+### Support in well known filesystems
 As described above SMB has support for fs change notify.  
 I'm not sure but have heard NFS 4 also supports it.  
 Webdav does not support it yet, due to limitations in the HTTP protocol (version 2 can support it, server can "push" content).  
