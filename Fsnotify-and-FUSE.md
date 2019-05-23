@@ -34,7 +34,7 @@ As described above SMB has support for fs change notify.
 I'm not sure but have heard NFS 4 also supports it.  
 Webdav does not support it yet, due to limitations in the HTTP protocol (version 2 can support it, server can "push" content).  
 
-###Support in FUSE
+### Support in FUSE
 
 **Initialization**
 
