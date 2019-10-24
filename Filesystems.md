@@ -381,8 +381,7 @@ Author: Fufu Fang
 
 Homepage: https://github.com/fangfufu/httpdirfs
 
-Description: HTTPDirFS allows you to mount a HTTP directory listing. 
-
+Description: HTTP Directory Filesystem with a permanent cache, and Airsonic / Subsonic server support! It allows you to mount a HTTP directory listings and Airsonic / Subsonic servers. It also permanently caches the files you accessed locally, so you don't have to download them again! 
 
 **astreamfs**
 
