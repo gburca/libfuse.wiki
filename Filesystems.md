@@ -134,7 +134,7 @@ Description
 
 Author: Martin Pärtel <martin dot partel at gmail dot com>
 
-Homepage: http://www.cs.helsinki.fi/u/partel/bindfs/
+Homepage: https://bindfs.org/
 
 Description
 Mirrors a directory to another directory (similar to mount --bind). Allows changing the permissions inside the mirrored directory in a fairly flexible way.
