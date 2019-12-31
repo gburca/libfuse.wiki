@@ -1,6 +1,9 @@
 * Check that all issues targeted for release have been fixed (look at Milestones)
 * Update contributor list in `AUTHORS`: `git log --all --pretty="format:%an <%aE>" | sort -u`
-* Update version in `ChangeLog.rst` and `meson.build`
+* Update version in
+  * `ChangeLog.rst`
+  * `meson.build`
+  * `include/fuse_common.h` (`#define FUSE_{MINOR/MAJOR}_VERSION`)
 * Tag release, `git commit --all -m "Released x.y.z" && git tag -s fuse-x.y.z -m "Tagged release"`
 * Build tarball, `./make_release_tarball.sh`
 * Test build:
