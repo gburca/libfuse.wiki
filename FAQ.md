@@ -102,7 +102,7 @@ The second, more reliable and proper way is to use newer LIBC versions of *at() 
      DIR * dir = opendir(save_dir_path);
      int save_fd = dirfd(dir);
 
-The saved FD can be stored in `private_data` struct and use it as the last argument for `fuse_main()` and later get in all callback functions by calling `fuse_get_context()->private_data`.
+The saved FD can be stored in `private_data` struct and used as the last argument for `fuse_main()` to be later available in all callback functions by calling `fuse_get_context()->private_data`.
 
 Both these methods do not require root privileges.
 
