@@ -78,3 +78,31 @@ Yes, the `fh` field is for this purpose. This field may be set in the open() and
 Since the type of 'fh' is _unsigned long_, you need to use casts when storing and retrieving a pointer. Under Linux (and most other architectures) an _unsigned long_ will be able to hold a pointer. 
 
 This could have been done with a union of 'void *' and 'unsigned long' but that would not have been any more type safe as having to use explicit casts. The recommended type safe solution is to write a small inline function that retrieves the pointer from the fuse_file_info structure. 
+
+#### If a filesystem is mounted over a directory, how can I access the old contents?
+
+There are two possibilities:
+
+The first is to set the working directory to DIR after mounting the FUSE
+filesystem.  For example before fuse_main() do
+
+     save_dir = open(DIR, O_RDONLY);
+
+And from the init() method do
+
+     fchdir(save_dir);
+     close(save_dir);
+
+Then access the files with relative paths.
+This method is easy to use but potentially it is unstable and unreliable. It expects the current directory (CWD) of the process to stay the same during filesystem operations. Also this method is GNU/Linux specific (FreeBSD does path resolving in a different way), and it's not even guaranteed to work on future GNU/Linux versions.
+
+The second, more reliable and proper way is to use newer LIBC versions of *at() functions like `fstatat()`, `faccessat()`, `openat()`, `mkdirat()` and etc. These functions are similar to the usual ones but relative path names are interpreted relative to FD - directory descriptor. You can save this descriptor of the original underling (mirrored) directory with old contents in `main()` function before calling `fuse_main()` and hiding the underlying directory:
+
+
+     DIR * dir = opendir(save_dir_path);
+     int save_fd = dirfd(dir);
+
+The saved FD can be stored in `private_data` struct and use it as the last argument for `fuse_main()` and later get in all callback functions by calling `fuse_get_context()->private_data`.
+
+Both these methods do not require root privileges.
+
