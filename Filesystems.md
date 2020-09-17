@@ -1,5 +1,14 @@
 If you find outdated information, feel free to correct it.
 
+**GlusterFS**
+
+Author: Gluster. Red Hat, Inc.
+
+Homepage: https://www.gluster.org/
+
+Description
+GlusterFS is a scale-out network-attached storage file system. It has found applications including cloud computing, streaming media services, and content delivery networks. GlusterFS was developed originally by Gluster, Inc.
+
 **limit-fs**
 
 Author: Danilo Abbasciano / danilo at piumalab.org
