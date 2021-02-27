@@ -1,5 +1,14 @@
 If you find outdated information, feel free to correct it.
 
+**UnreliableFS**
+
+Author: Sergey Bronnikov
+
+Homepage: https://github.com/ligurio/unreliablefs
+
+Description
+UnreliableFS is a FUSE-based fault injection filesystem.
+
 **GlusterFS**
 
 Author: Gluster. Red Hat, Inc.
