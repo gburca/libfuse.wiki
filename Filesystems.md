@@ -1,5 +1,13 @@
 If you find outdated information, feel free to correct it.
 
+**JuiceFS**
+
+Author: Juicedata
+
+Homepage: https://github.com/juicedata/juicefs
+
+Description: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
+
 **UnreliableFS**
 
 Author: Sergey Bronnikov
