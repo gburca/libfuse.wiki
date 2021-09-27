@@ -1,5 +1,14 @@
 If you find outdated information, feel free to correct it.
 
+**LizardFS**
+
+Author: LizardFS
+
+Homepage: https://github.com/lizardfs/lizardfs
+
+Description: Distributed, scalable, fault-tolerant, and highly available file system. Inspired by the GoogleFS.
+
+
 **JuiceFS**
 
 Author: Juicedata
