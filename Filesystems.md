@@ -464,3 +464,13 @@ Author: JR
 Homepage: https://github.com/jrz1977/pgdbfs
 
 `pgdbfs` is file system implemented in Rust using PostgreSQL as backend storage.
+
+**DwarFS**
+
+Author: Marcus Holland-Moritz
+
+Homepage: https://github.com/mhx/dwarfs
+
+Description: A fast high compression read-only file system.
+
+DwarFS easily outperforms other read-only file systems like SquashFS when compressing highly redundant data, both in terms of compression speed and compressed size. A typical use case is compressing multiple versions of particular application, where redundancy between the different versions can be exploited. For example, almost 50 gigabytes of Perl installations (close to two million files) can be compressed into a 300 megabyte DwarFS file system image.
