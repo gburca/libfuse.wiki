@@ -1,5 +1,13 @@
 If you find outdated information, feel free to correct it.
 
+*Oxfs*
+
+Author: oxfs
+
+Homepage: https://oxfs.github.io/oxfs/
+
+Description: A dead simple, fast SFTP file system, sshfs like.
+
 **LizardFS**
 
 Author: LizardFS
