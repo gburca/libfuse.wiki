@@ -16,6 +16,13 @@ Homepage: https://github.com/lizardfs/lizardfs
 
 Description: Distributed, scalable, fault-tolerant, and highly available file system. Inspired by the GoogleFS.
 
+**Alluxio-Fuse**
+
+Author: Alluxio
+
+Homepage: https://github.com/Alluxio/alluxio
+
+Description: Alluxio is a distributed file system providing data orchestration and caching for cloud storage. Alluxio FUSE enables distributed POSIX access to data cached by Alluxio or resided in cloud storage. 
 
 **JuiceFS**
 
