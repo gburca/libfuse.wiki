@@ -360,6 +360,15 @@ Homepage: http://notabilis.org/code/?ramfuse
 Description
 Ramfuse is a dynamically growing RAM file system written in perl. Due to perl's memory handling, it's not dynamically shrinking though. :-)
 
+**Ratarmount**
+
+Author: Maximilian Knespel
+
+Homepage: https://github.com/mxmlnkn/ratarmount
+
+Description:
+Ratarmount offers FUSE access to archive files including tar, zip, rar, bz2, gzip, and others with a focus on very large archives or archives containing millions of files.
+
 **rclone**
 
 Author: Nick Craig-Wood | https://www.craig-wood.com/nick/
