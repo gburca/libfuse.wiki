@@ -96,6 +96,14 @@ Homepage: https://www.cryfs.org
 Description
 CryFS encrypts your files, so you can safely store them in the cloud (e.g. Dropbox).
 
+**CurveFS**
+
+Author: CNCF Foundation
+
+Homepage: https://github.com/opencurve/curve
+
+Description: Curve is cloud-native, high-performance, and easy to operate. Curve is an open-source distributed storage system for block and shared file storage.
+
 **davfs2**
 https://savannah.nongnu.org/projects/davfs2
 Allows you access to WebDAV storages, including cloud ones.
