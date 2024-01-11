@@ -15,7 +15,7 @@ struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
 ```
 ### fuse_opt_add_arg
 
-This function lets you to manually add arguments to the `struct fuse_args` list. The `fuse_args *args` parameter must point to a fuse_args list where the new argument will be stored. The `char *argv` parameter is the the argument to be added to the fuse_args list. 
+This function lets you to manually add arguments to the `struct fuse_args` list. The `fuse_args *args` parameter must point to a fuse_args list where the new argument will be stored. The `char *arg` parameter is the the argument to be added to the fuse_args list. 
 
 ### fuse_opt_parse
 
