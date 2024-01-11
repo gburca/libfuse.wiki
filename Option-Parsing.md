@@ -2,7 +2,7 @@
 
 FUSE provides some ways to simplify option handling. You may parse the arguments and manually tell FUSE about them or you may ask FUSE to parse the command line for you. 
 
-No matter if you choose one of these methods or both, you have to initialize the structure fuse_args to store the arguments if you intend to accept custom arguments on the command-line, or programmatically add options (fuse or custom), before calling `fuse_main`. If not, then you can just pass argc & argv from main() to fuse_main() directly.
+No matter if you choose one of these methods or both, you have to initialize the structure `fuse_args` to store the arguments if you intend to accept custom arguments on the command-line, or programmatically add options (fuse or custom), before calling `fuse_main`. If not, then you can just pass argc & argv from main() to fuse_main() directly.
 
 Initialization examples: 
 ```c
