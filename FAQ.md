@@ -73,7 +73,7 @@ Miscellaneous threads should be started from the `init()` method. Threads starte
 
 #### Is it possible to store a pointer to private data in the fuse_file_info structure?
 
-Yes, the `fh` field is for this purpose. This field may be set in the open() and create() methods, and is available in all other methods having a _struct fuse_file_info_ parameter. Note, that changing the value of 'fh' in any other method as open(), opendir() or create() will have no affect. 
+Yes, the `fh` field is for this purpose. This field may be set in the open() and create() methods, and is available in all other methods having a _struct fuse_file_info_ parameter. Note, that changing the value of 'fh' in any other method as open(), opendir() or create() will have no effect. 
 
 Since the type of 'fh' is _unsigned long_, you need to use casts when storing and retrieving a pointer. Under Linux (and most other architectures) an _unsigned long_ will be able to hold a pointer. 
 
