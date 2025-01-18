@@ -403,7 +403,7 @@ Light and fast, allowing you to mount any folder tree as a read-only filesystem 
 
 Author: Gabriel Burca (gburca dash fuse at ebixio dot com)
 
-Homepage: http://ebixio.com/rofs-filtered
+Homepage: https://github.com/gburca/rofs-filtered
 
 Description:
 
